@@ -1,0 +1,54 @@
+<div class="announcement-bar-extension" style="background: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};">
+  {{ block.settings.message }}
+</div>
+
+<style>
+  .announcement-bar-extension {
+    /* Ensures it spans the full viewport width */
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    
+    /* Content styling */
+    padding: 10px 0;
+    text-align: center;
+    font-weight: 600;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  /* Prevent horizontal scroll on the body just in case */
+  html, body {
+    overflow-x: hidden;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Announcement message",
+      "default": "Free shipping today!"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    }
+  ]
+}
+{% endschema %}

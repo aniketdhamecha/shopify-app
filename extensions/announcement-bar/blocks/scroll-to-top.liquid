@@ -1,0 +1,49 @@
+<button id="scrollTopBtn">↑</button>
+
+<style>
+#scrollTopBtn{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  display:none;
+  background:black;
+  color:white;
+  border:none;
+  padding:12px 16px;
+  font-size:18px;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:999;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const btn = document.getElementById("scrollTopBtn");
+
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 200){
+      btn.style.display = "block";
+    } else {
+      btn.style.display = "none";
+    }
+  });
+
+  btn.addEventListener("click", function(){
+    window.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
+  });
+
+});
+</script>
+
+{% schema %}
+{
+  "name": "Scroll To Top Button",
+   "target": "section",
+  "settings": []
+}
+{% endschema %}
